@@ -1,0 +1,1444 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080910">
+<meta name="description" content="GAME EVOLUTION — новости, обзоры, раздачи, скидки и всё о видеоиграх.">
+<meta name="google-site-verification" content="bUp0It9eMotltTUKXBImzIefFbIh6rv5LxE5RcqH_gI">
+<title>GAME EVOLUTION — игровой портал</title>
+<style>
+:root {
+  --bg: #080910;
+  --panel: #121521;
+  --panel2: #181c2c;
+  --line: rgba(154, 168, 224, 0.16);
+  --line-hover: rgba(161, 140, 255, 0.65);
+  --text: #f5f6fc;
+  --muted: #9aa3ba;
+  --violet: #9d8cff;
+  --cyan: #67e5f2;
+  --green: #8ce5be;
+  --radius: 20px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font: 15px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(92, 82, 230, 0.24), transparent 36%),
+    radial-gradient(ellipse at 92% 18%, rgba(35, 200, 218, 0.14), transparent 32%),
+    var(--bg);
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; color: inherit; }
+a { color: inherit; text-decoration: none; }
+.wrap { width: min(1160px, calc(100% - 36px)); margin: 0 auto; }
+
+/* Header */
+header {
+  height: 74px;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(8, 9, 16, 0.84);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+.nav {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: linear-gradient(140deg, #9d8cff, #38d6e6);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 24px rgba(124, 108, 255, 0.42);
+}
+.brand-mark svg { width: 19px; height: 19px; }
+.brand-accent { color: var(--violet); }
+
+.navlinks {
+  display: flex;
+  gap: 26px;
+  color: #aeb6cc;
+  font-size: 13px;
+  font-weight: 500;
+}
+.navlinks a { transition: color 0.2s; }
+.navlinks a:hover { color: #fff; }
+
+.navright { display: flex; gap: 10px; align-items: center; }
+.iconbtn, .pillbtn {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 9px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+.iconbtn:hover, .pillbtn:hover {
+  border-color: var(--violet);
+  background: rgba(157, 140, 255, 0.14);
+}
+.iconbtn.active {
+  border-color: var(--violet);
+  background: rgba(157, 140, 255, 0.22);
+  color: #fff;
+}
+.badge {
+  background: rgba(157, 140, 255, 0.25);
+  color: #e4ddff;
+  padding: 1px 7px;
+  border-radius: 99px;
+  font-size: 11px;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  margin-top: 22px;
+  padding: 58px 42px;
+  border-radius: 28px;
+  border: 1px solid var(--line);
+  background: linear-gradient(115deg, rgba(24, 30, 56, 0.78), rgba(11, 14, 26, 0.52));
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 24px;
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  right: -80px;
+  top: -120px;
+  background: radial-gradient(circle, rgba(157, 140, 255, 0.24), transparent 68%);
+  pointer-events: none;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--cyan);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.eyebrow::before {
+  content: "";
+  width: 20px;
+  height: 2px;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+}
+.hero h1 {
+  font-size: clamp(38px, 6vw, 72px);
+  line-height: 1.01;
+  letter-spacing: -0.055em;
+  margin: 18px 0;
+  max-width: 650px;
+}
+.hero h1 span {
+  background: linear-gradient(100deg, #b5a7ff 5%, #67e5f2 55%, #9bf0c9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero p {
+  color: #b1bad0;
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 490px;
+  margin: 0 0 28px;
+}
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.primary {
+  background: linear-gradient(105deg, #9d8cff, #54dbe8);
+  border: 0;
+  border-radius: 13px;
+  padding: 13px 22px;
+  font-weight: 700;
+  font-size: 14px;
+  color: #080910;
+  box-shadow: 0 10px 30px rgba(102, 128, 255, 0.34);
+  transition: transform 0.2s, filter 0.2s;
+}
+.primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.secondary {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 13px;
+  padding: 13px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #eaedf7;
+  transition: border-color 0.2s, background 0.2s;
+}
+.secondary:hover { border-color: var(--violet); background: rgba(157, 140, 255, 0.12); }
+
+/* Hero shimmering emblem */
+.hero-art {
+  min-height: 280px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+}
+.hero-emblem {
+  position: relative;
+  width: 100%;
+  padding: 36px 26px;
+  border-radius: 26px;
+  border: 1px solid rgba(157, 140, 255, 0.28);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(157, 140, 255, 0.2), transparent 55%),
+    radial-gradient(circle at 85% 80%, rgba(103, 229, 242, 0.16), transparent 55%),
+    rgba(10, 13, 24, 0.65);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  text-align: right;
+  transition: transform 0.28s ease, border-color 0.28s ease;
+}
+.hero-emblem:hover {
+  transform: translateY(-4px) rotateX(4deg) rotateY(-5deg);
+  border-color: rgba(103, 229, 242, 0.55);
+}
+.emblem-game {
+  font-size: clamp(34px, 4.4vw, 56px);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  line-height: 0.95;
+  color: rgba(245, 246, 252, 0.92);
+  text-shadow: 0 0 28px rgba(157, 140, 255, 0.25);
+}
+.emblem-evolution {
+  margin-top: 6px;
+  font-size: clamp(38px, 5.2vw, 66px);
+  font-weight: 950;
+  letter-spacing: -0.03em;
+  line-height: 0.96;
+  background: linear-gradient(110deg, #b5a7ff 0%, #67e5f2 35%, #8ce5be 65%, #e2a8ff 100%);
+  background-size: 240% 240%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerGrad 6s ease-in-out infinite;
+  filter: drop-shadow(0 8px 26px rgba(103, 229, 242, 0.26));
+}
+.emblem-sub {
+  margin-top: 14px;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+@keyframes shimmerGrad {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Marquee ticker */
+.ticker {
+  margin-top: 26px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: rgba(13, 17, 30, 0.65);
+  padding: 12px 0;
+  overflow: hidden;
+  display: flex;
+}
+.ticker-track {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 22px;
+  padding-right: 22px;
+  color: #b7c0d6;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: marquee 26s linear infinite;
+}
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker span { color: var(--cyan); }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+/* Sections & Toolbar */
+.section { padding: 48px 0 36px; }
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.section-head h2 {
+  font-size: 28px;
+  letter-spacing: -0.04em;
+  margin: 6px 0 0;
+}
+.section-head p { color: var(--muted); font-size: 13px; margin: 0; }
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: rgba(18, 22, 36, 0.72);
+  margin-bottom: 16px;
+}
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #a7b0c6;
+  border-radius: 11px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
+}
+.tab:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+.tab.active {
+  background: linear-gradient(110deg, rgba(157, 140, 255, 0.24), rgba(103, 229, 242, 0.12));
+  border-color: rgba(157, 140, 255, 0.45);
+  color: #f3f1ff;
+}
+
+.search { position: relative; }
+.search svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.search input {
+  width: 260px;
+  max-width: 72vw;
+  background: #0d111e;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 9px 13px 9px 36px;
+  color: #fff;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search input:focus { border-color: var(--violet); }
+.status { font-size: 12px; color: var(--muted); margin: 6px 0 14px; }
+
+/* News grid */
+.newsgrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.story {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  padding: 20px;
+  border-radius: 18px;
+  background: linear-gradient(148deg, #171b2d, #101320 80%);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+}
+.story::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--violet), var(--cyan), transparent);
+  opacity: 0.7;
+}
+.story:hover {
+  transform: translateY(-5px);
+  border-color: var(--line-hover);
+  box-shadow: 0 18px 38px rgba(4, 6, 14, 0.55), 0 0 24px rgba(135, 118, 255, 0.14);
+}
+.story-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  background: rgba(103, 229, 242, 0.1);
+  border: 1px solid rgba(103, 229, 242, 0.24);
+  padding: 4px 9px;
+  border-radius: 7px;
+}
+.tag.deals { color: var(--green); background: rgba(140, 229, 190, 0.1); border-color: rgba(140, 229, 190, 0.25); }
+.tag.free { color: #d6caff; background: rgba(157, 140, 255, 0.15); border-color: rgba(157, 140, 255, 0.35); }
+.save {
+  border: 0;
+  background: transparent;
+  color: #6e7791;
+  font-size: 20px;
+  line-height: 1;
+  padding: 2px 6px;
+  transition: color 0.15s, transform 0.15s;
+}
+.save:hover { color: #c7bcff; transform: scale(1.12); }
+.save.saved { color: var(--violet); }
+.story h3 {
+  font-size: 17px;
+  line-height: 1.34;
+  letter-spacing: -0.02em;
+  margin: 16px 0 9px;
+}
+.story p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 18px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.story-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: #7c859f;
+}
+.story-foot a {
+  color: #d6d0ff;
+  font-weight: 600;
+  transition: color 0.15s;
+}
+.story-foot a:hover { color: var(--cyan); }
+.empty {
+  grid-column: 1 / -1;
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+  padding: 36px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Lower blocks */
+.lower {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 16px;
+  padding-bottom: 24px;
+}
+.feature, .sidecard, .promo {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #171b2c, #101320);
+  padding: 24px;
+}
+.feature h2, .sidecard h2 {
+  font-size: 24px;
+  letter-spacing: -0.035em;
+  margin: 8px 0 6px;
+}
+.feature p, .sidecard p, .promo p { color: var(--muted); font-size: 13px; margin: 0; }
+.release-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+.release {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 13px;
+  padding: 14px;
+  transition: border-color 0.2s, transform 0.2s, background 0.2s;
+}
+.release:hover {
+  border-color: var(--violet);
+  transform: translateY(-3px);
+  background: rgba(157, 140, 255, 0.1);
+}
+.release b { display: block; font-size: 13px; margin-bottom: 3px; }
+.release small { color: var(--muted); font-size: 11px; }
+
+.levelrow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin: 18px 0 8px;
+}
+.progress {
+  height: 8px;
+  background: #242a3d;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.progress i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--violet), var(--cyan));
+  border-radius: 99px;
+  transition: width 0.45s ease;
+}
+.stats { display: flex; gap: 24px; margin-top: 18px; }
+.stats b { font-size: 22px; display: block; color: #fff; }
+.stats span { font-size: 11px; color: var(--muted); }
+
+/* Monetization / partner slot */
+.promo {
+  margin-bottom: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  border-color: rgba(157, 140, 255, 0.3);
+  background: linear-gradient(110deg, rgba(44, 35, 86, 0.55), rgba(16, 26, 44, 0.85));
+}
+.promo h3 { margin: 6px 0 4px; font-size: 19px; letter-spacing: -0.02em; }
+.promo-meta { margin-top: 8px; font-size: 11px; color: var(--muted); }
+
+/* Cat widgets */
+.cat-widget {
+  position: fixed;
+  right: 20px;
+  bottom: 16px;
+  z-index: 40;
+  width: 116px;
+  text-align: center;
+  pointer-events: none;
+}
+.cat-widget--pers {
+  right: 146px;
+  width: 124px;
+}
+.cat-bubble {
+  display: inline-block;
+  background: #f3f1ff;
+  color: #161424;
+  border-radius: 12px 12px 3px 12px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  margin-bottom: 4px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s, transform 0.2s;
+  max-width: 185px;
+}
+.cat-bubble.show { opacity: 1; transform: translateY(0); }
+.cat-button {
+  pointer-events: auto;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  width: 96px;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.6));
+  transition: transform 0.18s;
+}
+.cat-button:hover { transform: translateY(-4px) rotate(-3deg); }
+.cat-button:active, .cat-button.pat { transform: scale(0.92) rotate(4deg); }
+.cat-widget--pers .cat-button img {
+  width: 96px;
+  height: auto;
+  border-radius: 16px;
+  display: block;
+  margin: 0 auto;
+}
+.cat-hint {
+  font-size: 9px;
+  color: #8f98b2;
+  margin-top: 2px;
+  text-shadow: 0 2px 6px #000;
+}
+
+/* Footer & Toast */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 26px 0 38px;
+  color: #7d86a0;
+  font-size: 12px;
+}
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 20px);
+  background: #ece9ff;
+  color: #141222;
+  padding: 10px 16px;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 60;
+  transition: opacity 0.25s, transform 0.25s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* Auth modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(6, 7, 14, 0.72);
+  backdrop-filter: blur(8px);
+  display: none;
+  place-items: center;
+  padding: 16px;
+}
+.modal-backdrop.open { display: grid; }
+.modal {
+  width: min(400px, 100%);
+  background: linear-gradient(145deg, #191d30, #101320);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.modal-head h3 { margin: 0; font-size: 20px; }
+.modal-close {
+  border: 0;
+  background: rgba(255, 255, 255, 0.08);
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  font-size: 18px;
+}
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 4px;
+  border-radius: 12px;
+}
+.auth-tab {
+  border: 0;
+  background: transparent;
+  padding: 8px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.auth-tab.active {
+  background: rgba(157, 140, 255, 0.25);
+  color: #fff;
+}
+.field { margin-bottom: 12px; }
+.field label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.field input {
+  width: 100%;
+  background: #0d111e;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 10px 12px;
+  color: #fff;
+  outline: none;
+}
+.field input:focus { border-color: var(--violet); }
+.auth-error {
+  color: #ff8e9e;
+  font-size: 12px;
+  min-height: 18px;
+  margin-bottom: 8px;
+}
+.auth-note {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 12px;
+  line-height: 1.4;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .newsgrid { grid-template-columns: repeat(2, 1fr); }
+  .hero { grid-template-columns: 1fr; padding: 40px 26px; }
+  .hero-art { min-height: 0; grid-row: 1; }
+  .hero-emblem { align-items: center; text-align: center; padding: 28px 20px; }
+  .lower { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .wrap { width: calc(100% - 26px); }
+  header { height: 64px; }
+  .navlinks { display: none; }
+  .hero { padding: 30px 20px; margin-top: 14px; }
+  .newsgrid { grid-template-columns: 1fr; }
+  .release-list { grid-template-columns: 1fr; }
+  .search input { width: 100%; }
+  .cat-widget--pers { display: none; }
+  .cat-widget { width: 88px; right: 10px; bottom: 10px; }
+  .cat-button { width: 72px; }
+  footer { padding-bottom: 110px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#080910" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 18 12 4l7 14M8 13h8"/>
+        </svg>
+      </span>
+      <span>GAME <span class="brand-accent">EVOLUTION</span></span>
+    </a>
+    <nav class="navlinks">
+      <a href="#news">Новости</a>
+      <a href="#releases">Релизы</a>
+      <a href="#progress">Мой прогресс</a>
+    </nav>
+    <div class="navright">
+      <button class="iconbtn" id="savedOnly">Избранное <span class="badge" id="savedCount">0</span></button>
+      <button class="iconbtn" id="authBtn">Войти</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Игровой мир. Без лишнего шума.</div>
+        <h1>Играй.<br><span>Следи за новым.</span></h1>
+        <p>Главные игровые новости, честные обзоры, бесплатные раздачи и горячие скидки — в одном месте. Только то, что реально стоит твоего времени.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#news">Исследовать новости</a>
+          <a class="secondary" href="#releases">Ближайшие релизы</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-emblem" aria-label="GAME EVOLUTION">
+          <div class="emblem-game">GAME</div>
+          <div class="emblem-evolution">EVOLUTION</div>
+          <div class="emblem-sub">HUB · 2026</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      НОВОСТИ <span>✦</span> ОБЗОРЫ <span>✦</span> БЕСПЛАТНЫЕ ИГРЫ <span>✦</span> СКИДКИ <span>✦</span
+   РЕЛИЗЫ <span>✦</span>
+      НОВОСТИ <span>✦</span> ОБЗОРЫ <span>✦</span> БЕСПЛАТНЫЕ ИГРЫ <span>✦</span> СКИДКИ <span>✦</span> РЕЛИЗЫ <span>✦</span>
+    </div>
+    <div class="ticker-track">
+      НОВОСТИ <span>✦</span> ОБЗОРЫ <span>✦</span> БЕСПЛАТНЫЕ ИГРЫ <span>✦</span> СКИДКИ <span>✦</span> РЕЛИЗЫ <span>✦</span>
+      НОВОСТИ <span>✦</span> ОБЗОРЫ <span>✦</span> БЕСПЛАТНЫЕ ИГРЫ <span>✦</span> СКИДКИ <span>✦</span> РЕЛИЗЫ <span>✦</span>
+    </div>
+  </div>
+
+  <section class="wrap section" id="news">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">На радаре</div>
+        <h2>Игровая лента</h2>
+      </div>
+      <p>Автоподгрузка из RSS + кэш и запасные карточки</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-feed="all">Все</button>
+        <button class="tab" data-feed="news">Новости</button>
+        <button class="tab" data-feed="reviews">Обзоры</button>
+        <button class="tab" data-feed="free">Раздачи</button>
+        <button class="tab" data-feed="deals">Скидки</button>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input id="search" type="search" placeholder="Найти в ленте..." aria-label="Поиск по ленте">
+      </div>
+    </div>
+
+    <div class="status" id="status" aria-live="polite">Загружаем ленту...</div>
+    <div class="newsgrid" id="newsGrid"></div>
+    <div style="display:flex;justify-content:center;margin-top:22px">
+      <button class="pillbtn" id="refresh">Обновить ленту</button>
+    </div>
+  </section>
+
+  <section class="wrap lower">
+    <div class="feature" id="releases">
+      <div class="eyebrow">Планируй заранее</div>
+      <h2>Календарь релизов</h2>
+      <p>Проверенные внешние площадки — открываются в новой вкладке, чтобы не потерять ленту.</p>
+      <div class="release-list">
+        <a class="release" href="https://store.steampowered.com/explore/upcoming/" target="_blank" rel="noopener">
+          <b>Steam</b>
+          <small>Скоро в продаже ↗</small>
+        </a>
+        <a class="release" href="https://www.ign.com/upcoming/games" target="_blank" rel="noopener">
+          <b>IGN</b>
+          <small>Календарь релизов ↗</small>
+        </a>
+        <a class="release" href="https://www.metacritic.com/browse/game/" target="_blank" rel="noopener">
+          <b>Metacritic</b>
+          <small>Рейтинги и каталог ↗</small>
+        </a>
+      </div>
+    </div>
+
+    <div class="sidecard" id="progress">
+      <div class="eyebrow">Твой профиль</div>
+      <h2>Игровой уровень</h2>
+      <p>Открывай материалы и добавляй в избранное, чтобы качать опыт.</p>
+      <div class="levelrow">
+        <b id="levelName">Уровень 1</b>
+        <span id="xpLabel">0 / 100 XP</span>
+      </div>
+      <div class="progress"><i id="xpBar"></i></div>
+      <div class="stats">
+        <div><b id="readCount">0</b><span>Открыто</span></div>
+        <div><b id="savedStat">0</b><span>В избранном</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="promo">
+      <div>
+        <div class="eyebrow" id="promoEyebrow">Партнёрский слот</div>
+        <h3 id="promoTitle">Ключи, пополнения и скидки дня</h3>
+        <p id="promoDesc">Подставь сюда свою реферальную ссылку на магазин ключей, пополнение баланса или ТГ-канал с раздачами.</p>
+        <div class="promo-meta" id="promoStats">Кликов по партнёркам на устройстве: 0</div>
+      </div>
+      <a class="primary" id="promoBtn" href="#" target="_blank" rel="noopener">Открыть предложение</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 GAME EVOLUTION</span>
+    <span>Независимый игровой портал · Все материалы ведут к первоисточникам</span>
+  </div>
+</footer>
+<div class="cat-widget cat-widget--pers" aria-label="Рыжий перс">
+  <div class="cat-bubble" id="persBubble">Эх бл#ть!</div>
+  <button class="cat-button" id="persButton" aria-label="Потрогать перса">
+    <img src="assets/cats/pers.png" alt="Рыжий перс">
+  </button>
+  <div class="cat-hint">эх бл#ть</div>
+</div>
+
+<div class="cat-widget" aria-label="Котость">
+  <div class="cat-bubble" id="catBubble">мяу.</div>
+  <button class="cat-button" id="catButton" aria-label="Погладить кота">
+    <svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="60" cy="108" rx="34" ry="8" fill="rgba(0,0,0,0.45)"/>
+      <path d="M26 52 L18 18 L46 34 Z" fill="#8e7cff"/>
+      <path d="M94 52 L102 18 L74 34 Z" fill="#8e7cff"/>
+      <path d="M28 48 L24 27 L42 36 Z" fill="#f3c6ff"/>
+      <path d="M92 48 L96 27 L78 36 Z" fill="#f3c6ff"/>
+      <rect x="20" y="34" width="80" height="72" rx="36" fill="#232138" stroke="#9d8cff" stroke-width="3"/>
+      <circle cx="44" cy="64" r="7" fill="#67e5f2"/>
+      <circle cx="76" cy="64" r="7" fill="#67e5f2"/>
+      <circle cx="46" cy="62" r="2.5" fill="#080910"/>
+      <circle cx="78" cy="62" r="2.5" fill="#080910"/>
+      <path d="M55 75 Q60 80 65 75" stroke="#f5f6fc" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <circle cx="60" cy="72" r="3" fill="#ff9ac7"/>
+    </svg>
+  </button>
+  <div class="cat-hint">погладь меня</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-backdrop" id="authModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-head">
+      <h3 id="authTitle">Аккаунт</h3>
+      <button class="modal-close" id="authClose" aria-label="Закрыть">×</button>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-auth-mode="login">Вход</button>
+      <button class="auth-tab" data-auth-mode="register">Регистрация</button>
+    </div>
+
+    <form id="authForm">
+      <div class="field">
+        <label for="authName">Никнейм</label>
+        <input id="authName" type="text" required minlength="3" placeholder="Например, Gamer2026">
+      </div>
+      <div class="field">
+        <label for="authPass">Пароль</label>
+        <input id="authPass" type="password" required minlength="4" placeholder="Минимум 4 символа">
+      </div>
+      <div class="auth-error" id="authError"></div>
+      <button class="primary" style="width:100%" type="submit" id="authSubmit">Войти</button>
+    </form>
+
+    <button class="secondary" style="width:100%;margin-top:10px;display:none" id="logoutBtn">Выйти из аккаунта</button>
+    <div class="auth-note">Аккаунт хранится в этом браузере (localStorage). Это удобно для теста и личного прогресса без сервера.</div>
+  </div>
+</div>
+
+<script>
+// Единый конфиг монетизации и источников — меняй всё здесь
+const MONETIZATION = {
+  banner: {
+    eyebrow: "Партнёрский слот",
+    title: "Ключи, пополнения и скидки дня",
+    desc: "Подставь сюда свою реферальную ссылку на магазин ключей, пополнение баланса или ТГ-канал с раздачами.",
+    ctaText: "Открыть предложение",
+    ctaUrl: "https://store.steampowered.com/specials/"
+  },
+  affiliateOverrides: {
+    dealsUrl: "",
+    freeUrl: ""
+  },
+  feeds: [
+    { cat: "news", tag: "Новости", rss: "https://feeds.ign.com/ign/games-all", limit: 6 },
+    { cat: "reviews", tag: "Обзоры", rss: "https://feeds.ign.com/ign/reviews", limit: 4 }
+  ],
+  cacheKey: "ge_rss_cache_v1",
+  cacheTtlMs: 30 * 60 * 1000
+};
+
+const FALLBACK_ITEMS = [
+  {
+    id: "f1",
+    cat: "free",
+    tag: "Раздачи",
+    title: "Бесплатная раздача недели в Epic Games Store",
+    desc: "Успей забрать тайтл в библиотеку навсегда — акция ограничена по времени.",
+    source: "Epic Games",
+    date: "Активно",
+    url: "https://store.epicgames.com/ru/free-games",
+    isAffiliate: true
+  },
+  {
+    id: "d1",
+    cat: "deals",
+    tag: "Скидки",
+    title: "Подборка скидок до -75% на RPG и инди-хиты",
+    desc: "Крупная распродажа проверенных сюжетных игр и кооперативных проектов для компании.",
+    source: "Steam Specials",
+    date: "Распродажа",
+    url: "https://store.steampowered.com/specials/",
+    isAffiliate: true
+  },
+  {
+    id: "d2",
+    cat: "deals",
+    tag: "Скидки",
+    title: "Скидки на проверенную классику без DRM",
+    desc: "Культовые игры прошлого и современные хиты по минимальным ценам на GOG.",
+    source: "GOG",
+    date: "Активно",
+    url: "https://www.gog.com/en/games?discounted=true",
+    isAffiliate: true
+  },
+  {
+    id: "n1",
+    cat: "news",
+    tag: "Новости",
+    title: "Свежие патчи и апдейты: главные изменения недели",
+    desc: "Разбираем баланс оружия, новые карты и оптимизацию FPS, которые уже доступны.",
+    source: "Steam News",
+    date: "Сегодня",
+    url: "https://store.steampowered.com/news/"
+  },
+  {
+    id: "r1",
+    cat: "reviews",
+    tag: "Обзоры",
+    title: "Топ-игр по оценкам критиков и игроков",
+    desc: "Свежий срез лучших релизов: от громких AAA-блокбастеров до неожиданных инди.",
+    source: "Metacritic",
+    date: "Подборка",
+    url: "https://www.metacritic.com/browse/game/"
+  }
+];
+const USERS_KEY = "ge_users_v1";
+const SESSION_KEY = "ge_current_user";
+let authMode = "login";
+
+const state = {
+  items: [...FALLBACK_ITEMS],
+  feed: "all",
+  query: "",
+  savedOnly: false,
+  saved: JSON.parse(localStorage.getItem("ge_saved") || "[]"),
+  read: JSON.parse(localStorage.getItem("ge_read") || "[]"),
+  clicks: JSON.parse(localStorage.getItem("ge_clicks") || '{"banner":0,"cards":0}'),
+  xp: Number(localStorage.getItem("ge_xp") || 0),
+  sourceMode: "fallback"
+};
+
+const el = (id) => document.getElementById(id);
+const newsGrid = el("newsGrid");
+const statusEl = el("status");
+const toastEl = el("toast");
+let toastTimer;
+
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+}
+
+function getUsers() {
+  try { return JSON.parse(localStorage.getItem(USERS_KEY) || "{}"); }
+  catch { return {}; }
+}
+function saveUsers(users) {
+  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+}
+function getCurrentUser() {
+  return localStorage.getItem(SESSION_KEY) || "";
+}
+function syncUserDataToState() {
+  const name = getCurrentUser();
+  if (!name) return;
+  const u = getUsers()[name];
+  if (!u) return;
+  state.saved = Array.isArray(u.saved) ? u.saved : [];
+  state.read = Array.isArray(u.read) ? u.read : [];
+  state.xp = Number(u.xp || 0);
+}
+function persistStateToUser() {
+  const name = getCurrentUser();
+  if (!name) return;
+  const users = getUsers();
+  if (!users[name]) return;
+  users[name].saved = state.saved;
+  users[name].read = state.read;
+  users[name].xp = state.xp;
+  saveUsers(users);
+}
+
+function saveState() {
+  localStorage.setItem("ge_saved", JSON.stringify(state.saved));
+  localStorage.setItem("ge_read", JSON.stringify(state.read));
+  localStorage.setItem("ge_clicks", JSON.stringify(state.clicks));
+  localStorage.setItem("ge_xp", String(state.xp));
+  persistStateToUser();
+}
+
+function trackClick(bucket) {
+  state.clicks[bucket] = (state.clicks[bucket] || 0) + 1;
+  saveState();
+  updatePromoStats();
+}
+
+function updatePromoStats() {
+  const total = (state.clicks.banner || 0) + (state.clicks.cards || 0);
+  el("promoStats").textContent = `Кликов по партнёркам на устройстве: ${total} (баннер: ${state.clicks.banner || 0}, карточки: ${state.clicks.cards || 0})`;
+}
+
+function initMonetizationUI() {
+  el("promoEyebrow").textContent = MONETIZATION.banner.eyebrow;
+  el("promoTitle").textContent = MONETIZATION.banner.title;
+  el("promoDesc").textContent = MONETIZATION.banner.desc;
+  const btn = el("promoBtn");
+  btn.textContent = MONETIZATION.banner.ctaText;
+  btn.href = MONETIZATION.banner.ctaUrl;
+  btn.addEventListener("click", () => trackClick("banner"));
+  updatePromoStats();
+}
+
+function addXP(amount) {
+  const prevLvl = Math.floor(state.xp / 100) + 1;
+  state.xp += amount;
+  const newLvl = Math.floor(state.xp / 100) + 1;
+  saveState();
+  updateProfile();
+  if (newLvl > prevLvl) showToast(`Новый уровень: ${newLvl}!`);
+}
+
+function updateProfile() {
+  const lvl = Math.floor(state.xp / 100) + 1;
+  const progress = state.xp % 100;
+  el("levelName").textContent = `Уровень ${lvl}`;
+  el("xpLabel").textContent = `${progress} / 100 XP`;
+  el("xpBar").style.width = `${progress}%`;
+  el("readCount").textContent = state.read.length;
+  el("savedStat").textContent = state.saved.length;
+  el("savedCount").textContent = state.saved.length;
+}
+
+function stripHtml(html) {
+  const tmp = document.createElement("div");
+  tmp.innerHTML = html || "";
+  return (tmp.textContent || "").replace(/\s+/g, " ").trim();
+}
+
+function formatDate(dateStr) {
+  if (!dateStr) return "Свежее";
+  const d = new Date(dateStr);
+  if (Number.isNaN(d.getTime())) return "Свежее";
+  return d.toLocaleDateString("ru-RU", { day: "numeric", month: "short" });
+}
+
+function applyAffiliateUrl(item) {
+  if (item.cat === "deals" && MONETIZATION.affiliateOverrides.dealsUrl) {
+    return MONETIZATION.affiliateOverrides.dealsUrl;
+  }
+  if (item.cat === "free" && MONETIZATION.affiliateOverrides.freeUrl) {
+    return MONETIZATION.affiliateOverrides.freeUrl;
+  }
+  return item.url;
+}
+
+async function fetchRssItems() {
+  const collected = [];
+  for (  const cfg of MONETIZATION.feeds) {
+    const endpoint = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(cfg.rss)}`;
+    const res = await fetch(endpoint);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (data.status !== "ok" || !Array.isArray(data.items)) continue;
+
+    const sourceTitle = stripHtml(data.feed?.title || cfg.tag);
+    data.items.slice(0, cfg.limit || 5).forEach((raw, idx) => {
+      const title = stripHtml(raw.title);
+      if (!title) return;
+      collected.push({
+        id: `rss_${cfg.cat}_${idx}_${title.slice(0, 16)}`,
+        cat: cfg.cat,
+        tag: cfg.tag,
+        title,
+        desc: stripHtml(raw.description) || "Открыть полный материал на сайте источника.",
+        source: sourceTitle,
+        date: formatDate(raw.pubDate),
+        url: raw.link || "#"
+      });
+    });
+  }
+  if (!collected.length) throw new Error("Empty RSS");
+  return collected;
+}
+
+async function loadFeeds(forceRefresh = false) {
+  const now = Date.now();
+  if (!forceRefresh) {
+    try {
+      const cached = JSON.parse(localStorage.getItem(MONETIZATION.cacheKey) || "null");
+      if (cached && now - cached.ts < MONETIZATION.cacheTtlMs && Array.isArray(cached.items)) {
+        state.items = cached.items;
+        state.sourceMode = "cache";
+        render();
+        return;
+      }
+    } catch (_) {}
+  }
+
+  statusEl.textContent = "Загружаем свежие материалы из RSS...";
+  try {
+    const rssItems = await fetchRssItems();
+    const promoCards = FALLBACK_ITEMS.filter((x) => x.cat === "free" || x.cat === "deals");
+    state.items = [...promoCards, ...rssItems];
+    state.sourceMode = "live";
+    localStorage.setItem(MONETIZATION.cacheKey, JSON.stringify({ ts: now, items: state.items }));
+  } catch (_) {
+    state.items = [...FALLBACK_ITEMS];
+    state.sourceMode = "fallback";
+  }
+  render();
+}
+
+function render() {
+  const q = state.query.trim().toLowerCase();
+  const list = state.items.filter((item) => {
+    if (state.savedOnly && !state.saved.includes(item.id)) return false;
+    if (state.feed !== "all" && item.cat !== state.feed) return false;
+    if (q && !(item.title + " " + item.desc + " " + item.source).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const modeLabel =
+    state.sourceMode === "live" ? "RSS онлайн" :
+    state.sourceMode === "cache" ? "из кэша" : "запасная лента";
+  statusEl.textContent = `Материалов: ${list.length} · ${modeLabel}` + (state.savedOnly ? " · только избранное" : "");
+
+  if (!list.length) {
+    newsGrid.innerHTML = `<div class="empty">Ничего не нашлось. Попробуй сбросить фильтр или изменить запрос.</div>`;
+    return;
+  }
+
+  newsGrid.innerHTML = list.map((item) => {
+    const isSaved = state.saved.includes(item.id);
+    const tagClass = item.cat === "deals" ? "tag deals" : item.cat === "free" ? "tag free" : "tag";
+    const href = applyAffiliateUrl(item);
+    const isAff = Boolean(item.isAffiliate || (item.cat === "deals" && MONETIZATION.affiliateOverrides.dealsUrl) || (item.cat === "free" && MONETIZATION.affiliateOverrides.freeUrl));
+    return `
+      <article class="story">
+        <div class="story-top">
+          <span class="${tagClass}">${item.tag}</span>
+          <button class="save ${isSaved ? "saved" : ""}" data-save="${item.id}" aria-label="Сохранить">${isSaved ? "★" : "☆"}</button>
+        </div>
+        <h3>${item.title}</h3>
+        <p>${item.desc}</p>
+        <div class="story-foot">
+          <span>${item.source} · ${item.date}</span>
+          <a href="${href}" target="_blank" rel="noopener sponsored" data-read="${item.id}" data-aff="${isAff ? "1" : "0"}">Открыть ↗</a>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function updateAuthUI() {
+  const user = getCurrentUser();
+  const btn = el("authBtn");
+  const logoutBtn = el("logoutBtn");
+  if (user) {
+    btn.textContent = user;
+    btn.classList.add("active");
+    logoutBtn.style.display = "block";
+    el("authTitle").textContent = `Профиль: ${user}`;
+  } else {
+    btn.textContent = "Войти";
+    btn.classList.remove("active");
+    logoutBtn.style.display = "none";
+    el("authTitle").textContent = "Аккаунт";
+  }
+}
+
+newsGrid.addEventListener("click", (e) => {
+  const saveBtn = e.target.closest("[data-save]");
+  if (saveBtn) {
+    const id = saveBtn.dataset.save;
+    const idx = state.saved.indexOf(id);
+    if (idx === -1) {
+      state.saved.push(id);
+      addXP(15);
+      showToast("Добавлено в избранное (+15 XP)");
+    } else {
+      state.saved.splice(idx, 1);
+      saveState();
+      updateProfile();
+      showToast("Удалено из избранного");
+    }
+    render();
+    return;
+  }
+
+  const readLink = e.target.closest("[data-read]");
+  if (readLink) {
+    const id = readLink.dataset.read;
+    if (readLink.dataset.aff === "1") trackClick("cards");
+    if (!state.read.includes(id)) {
+      state.read.push(id);
+      addXP(25);
+    }
+  }
+});
+el("tabs").addEventListener("click", (e) => {
+  const btn = e.target.closest(".tab");
+  if (!btn) return;
+  document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+  btn.classList.add("active");
+  state.feed = btn.dataset.feed;
+  render();
+});
+
+el("search").addEventListener("input", (e) => {
+  state.query = e.target.value;
+  render();
+});
+
+el("savedOnly").addEventListener("click", () => {
+  state.savedOnly = !state.savedOnly;
+  el("savedOnly").classList.toggle("active", state.savedOnly);
+  render();
+});
+
+el("refresh").addEventListener("click", async () => {
+  localStorage.removeItem(MONETIZATION.cacheKey);
+  await loadFeeds(true);
+  showToast("Лента обновлена");
+});
+
+// Auth modal handlers
+el("authBtn").addEventListener("click", () => {
+  el("authError").textContent = "";
+  el("authModal").classList.add("open");
+});
+el("authClose").addEventListener("click", () => el("authModal").classList.remove("open"));
+el("authModal").addEventListener("click", (e) => {
+  if (e.target === el("authModal")) el("authModal").classList.remove("open");
+});
+
+document.querySelectorAll("[data-auth-mode]").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    authMode = tab.dataset.authMode;
+    document.querySelectorAll("[data-auth-mode]").forEach((t) => t.classList.remove("active"));
+    tab.classList.add("active");
+    el("authSubmit").textContent = authMode === "login" ? "Войти" : "Создать аккаунт";
+    el("authError").textContent = "";
+  });
+});
+
+el("authForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = el("authName").value.trim();
+  const pass = el("authPass").value;
+  const users = getUsers();
+  const err = el("authError");
+
+  if (authMode === "register") {
+    if (users[name]) {
+      err.textContent = "Такой ник уже занят.";
+      return;
+    }
+    users[name] = { pass, saved: [...state.saved], read: [...state.read], xp: state.xp };
+    saveUsers(users);
+    localStorage.setItem(SESSION_KEY, name);
+    showToast(`Аккаунт ${name} создан`);
+  } else {
+    if (!users[name] || users[name].pass !== pass) {
+      err.textContent = "Неверный ник или пароль.";
+      return;
+    }
+    localStorage.setItem(SESSION_KEY, name);
+    syncUserDataToState();
+    showToast(`С возвращением, ${name}`);
+  }
+
+  updateAuthUI();
+  updateProfile();
+  render();
+  el("authModal").classList.remove("open");
+  el("authForm").reset();
+});
+
+el("logoutBtn").addEventListener("click", () => {
+  localStorage.removeItem(SESSION_KEY);
+  updateAuthUI();
+  showToast("Вы вышли из аккаунта");
+  el("authModal").classList.remove("open");
+});
+
+// Cat widgets
+const phrases = ["мяу.", "мурр!", "где скидки?", "иди фармить", "+10 к удаче", "хороший вкус"];
+let catTimer;
+el("catButton").addEventListener("click", () => {
+  const bubble = el("catBubble");
+  el("catButton").classList.add("pat");
+  bubble.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+  bubble.classList.add("show");
+  setTimeout(() => el("catButton").classList.remove("pat"), 180);
+  clearTimeout(catTimer);
+  catTimer = setTimeout(() => bubble.classList.remove("show"), 1800);
+});
+const persLines = [
+  "Эх бл#ть! Опять патч на 90 ГБ.",
+  "Эх бл#ть! Скидка была вчера.",
+  "Эх бл#ть! Я думал, это квест, а это донат.",
+  "Эх бл#ть! Но ты всё равно кликни по баннеру."
+];
+let persTimer;
+el("persButton").addEventListener("click", () => {
+  const bubble = el("persBubble");
+  el("persButton").classList.add("pat");
+  bubble.textContent = persLines[Math.floor(Math.random() * persLines.length)];
+  bubble.classList.add("show");
+  setTimeout(() => el("persButton").classList.remove("pat"), 180);
+  clearTimeout(persTimer);
+  persTimer = setTimeout(() => bubble.classList.remove("show"), 2400);
+});
+
+window.getMonetizationStats = () => ({ ...state.clicks });
+
+syncUserDataToState();
+initMonetizationUI();
+updateAuthUI();
+updateProfile();
+loadFeeds(false);
+</script>
+</body>
+</html>
